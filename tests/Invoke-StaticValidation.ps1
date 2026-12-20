@@ -344,14 +344,15 @@ if (Test-Path -LiteralPath $validatedSetupPath -PathType Leaf) {
     $publishedDocRoots = @(
         (Join-Path $root 'README.md'),
         (Join-Path $root 'README.ja.md'),
-        (Join-Path $root 'docs'),
+        (Join-Path $root 'docs\README.md'),
+        (Join-Path $root 'docs\src\content\docs'),
         (Join-Path $root 'scenarios')
     )
     $publishedDocs = @(
         foreach ($publishedDocRoot in $publishedDocRoots) {
             if (Test-Path -LiteralPath $publishedDocRoot -PathType Container) {
-                Get-ChildItem -LiteralPath $publishedDocRoot -Recurse -File -Filter '*.md' -ErrorAction Stop |
-                    Where-Object { -not (Test-IgnoredLabPath $_.FullName) }
+                Get-ChildItem -LiteralPath $publishedDocRoot -Recurse -File -Filter '*.md*' -ErrorAction Stop |
+                    Where-Object { $_.Extension -in @('.md', '.mdx') -and -not (Test-IgnoredLabPath $_.FullName) }
             }
             elseif (Test-Path -LiteralPath $publishedDocRoot -PathType Leaf) {
                 Get-Item -LiteralPath $publishedDocRoot

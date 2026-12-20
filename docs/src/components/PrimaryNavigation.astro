@@ -1,0 +1,19 @@
+---
+const isJapanese = Astro.locals.starlightRoute.locale === 'ja';
+const home = isJapanese ? '/ja/' : '/';
+const links = [
+	{ label: isJapanese ? '構築' : 'Setup', path: 'setup/quick-start/' },
+	{ label: isJapanese ? '検証' : 'Verification', path: 'verification/logs/' },
+	{ label: isJapanese ? 'クライアント' : 'Clients', path: 'clients/debian-client-network/' },
+	{ label: isJapanese ? 'シナリオ' : 'Scenarios', path: 'scenarios/usage/' },
+];
+---
+
+<nav class="primary-navigation" aria-label={isJapanese ? '主要ナビゲーション' : 'Primary navigation'}>
+	{
+		links.map(({ label, path }) => {
+			const current = Astro.url.pathname.startsWith(home + path.split('/')[0] + '/');
+			return <a href={home + path} aria-current={current ? 'location' : undefined}>{label}</a>;
+		})
+	}
+</nav>

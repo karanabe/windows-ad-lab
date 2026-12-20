@@ -1,0 +1,36 @@
+---
+title: Active Directory lab on Windows Server 2025
+description: Build an isolated Active Directory lab with a Windows Server 2025 domain controller on Hyper-V, then verify its configuration and audit logs.
+template: splash
+hero:
+  title: Active Directory<span>Lab Guide</span>
+  tagline: Start in WSL2 and build an isolated Windows Server 2025 lab on Hyper-V.
+  actions:
+    - text: Quick start
+      link: /setup/quick-start/
+      icon: right-arrow
+    - text: Setup details
+      link: /setup/wsl2/
+      icon: open-book
+      variant: secondary
+---
+
+import SectionLink from '../../components/SectionLink.astro';
+
+<nav class="landing-links not-content" aria-label="Access and logs">
+  <SectionLink icon="terminal" title="PowerShell Direct" href="/setup/powershell-direct/">
+    Enter DC01, run a single command or return to the host.
+  </SectionLink>
+  <SectionLink icon="notes" title="Host validation and logs" href="/verification/logs/">
+    `.\logs\`<br />Review setup or run validation again.
+  </SectionLink>
+  <SectionLink icon="guide" title="Guest logs and reports" href="/verification/guest-logs/">
+    `C:\ProgramData\ADLabBootstrap\Logs\`<br />Check the reports and phase logs.
+  </SectionLink>
+</nav>
+
+<nav class="landing-shortcuts not-content" aria-label="After setup">
+  <a href="/setup/baseline/">Users and groups at 06</a>
+  <a href="/scenarios/usage/">Install, validate and restore</a>
+  <a href="/verification/recovery/">Retry and recovery</a>
+</nav>

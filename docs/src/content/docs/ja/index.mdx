@@ -1,0 +1,36 @@
+---
+title: Windows Server 2025 で構築する Active Directory ラボ
+description: Hyper-V 上の Windows Server 2025 で Active Directory のドメインコントローラーを構築し、設定と監査ログを確認します。
+template: splash
+hero:
+  title: Active Directory<span>ラボ構築ガイド</span>
+  tagline: WSL2 から始めて、Hyper-V に Windows Server 2025 の隔離ラボを構築します。
+  actions:
+    - text: クイックスタート
+      link: /ja/setup/quick-start/
+      icon: right-arrow
+    - text: 構築の詳細
+      link: /ja/setup/wsl2/
+      icon: open-book
+      variant: secondary
+---
+
+import SectionLink from '../../../components/SectionLink.astro';
+
+<nav class="landing-links not-content" aria-label="接続とログ">
+  <SectionLink icon="terminal" title="PowerShell Direct" href="/ja/setup/powershell-direct/">
+    DC01 への接続と切断。ホストからコマンドを一度だけ実行する方法。
+  </SectionLink>
+  <SectionLink icon="notes" title="ホストの検証とログ" href="/ja/verification/logs/">
+    `.\logs\`<br />構築結果の確認と検証の再実行。
+  </SectionLink>
+  <SectionLink icon="guide" title="ゲストのログ" href="/ja/verification/guest-logs/">
+    `C:\ProgramData\ADLabBootstrap\Logs\`<br />検証 JSON と各処理のログ。
+  </SectionLink>
+</nav>
+
+<nav class="landing-shortcuts not-content" aria-label="構築後の操作">
+  <a href="/ja/setup/baseline/">06 のユーザーとグループ</a>
+  <a href="/ja/scenarios/usage/">シナリオの導入・検証・復元</a>
+  <a href="/ja/verification/recovery/">構築の再開と復旧</a>
+</nav>

@@ -1,59 +1,25 @@
-<br />
 <h1 align="center">Windows Active Directory Lab</h1>
-<h3 align="center"> 約20分で再現可能なActive Directory Labのベースラインを構築し、シナリオの追加・リセット・反復を容易に。</h3>
-<br />
-<br />
 
-[English](README.md)
+[English](README.md) · [ガイド一覧](https://ad-lab.foundation2.dev/ja/)
 
-Windows Server 2025 のVM `DC01` に、Hyper-VホストからPowerShell Directで構築する隔離型のActive Directoryラボです。学習・検証用の固定構成であり、本番ADやPKIの構成例ではありません。
+Hyper-V に Windows Server 2025 の VM `DC01` を作り、Active Directory、DNS、監査、認証局を構築する隔離ラボです。学習・検証専用です。
 
-forestは `ad.lab.exceeds.test`（NetBIOS `LAB`）、UPN suffixは `exceeds.test` です。DCはPrivate Switch `AD-Internal` 上の `10.10.6.10/28` を使用し、default gatewayは設定しません。ユーザー・グループ、監査、Enterprise Root CA、HTTP CDP/AIAを構築します。シナリオはcheckpoint `06-ADCS-HTTP-CDP` を起点とします。
+## 初めて構築する場合
 
-## 必要な環境
+**[クイックスタート](https://ad-lab.foundation2.dev/ja/setup/quick-start/)** は、管理者として開いた Windows Terminal の WSL2 タブで `pwsh.exe` を起動するところから始まります。5 ステップでチェックポイント `06-ADCS-HTTP-CDP` まで作成します。
 
-- Hyper-Vを使えるWindows 11 Pro・Enterprise・Education、またはWindows Server。管理者PowerShell 7.2以降かWindows PowerShell 5.1を使用します。
-- Microsoftから取得したWindows Server 2025 Standard Evaluation（Desktop Experience）のISO。
-- 4 vCPU、8 GiBメモリ、80 GiB VHDXのGeneration 2 VMを動かせる容量。
-- インストールとWindows Updateに使う既存のスイッチ。Private Switch `AD-Internal` はスクリプトが作成します。
+- [ホストの要件と WSL2 の設定](https://ad-lab.foundation2.dev/ja/setup/wsl2/)
+- [PowerShell Direct で DC01 に接続](https://ad-lab.foundation2.dev/ja/setup/powershell-direct/)
+- [完成時のドメイン、ユーザー、グループ](https://ad-lab.foundation2.dev/ja/setup/baseline/)
+- [ホストの検証とログ](https://ad-lab.foundation2.dev/ja/verification/logs/) · [ゲストのログと検証 JSON](https://ad-lab.foundation2.dev/ja/verification/guest-logs/)
 
-## ラボの構築
+Windows Update 後は `DC01` をプライベートスイッチに隔離します。ドメインコントローラーと認証局が同居し、新規ユーザーは共通の初期パスワードを使います。チェックポイントはバックアップにはなりません。
 
-Hyper-Vホストのローカルドライブへのcloneを推奨します。WSL上のcloneを `\\wsl.localhost` 経由で使う場合、ゲストへの直接転送が失敗したときだけホストのローカル一時コピーから再試行します。管理者PowerShellで実行します。
+## 構築後の操作（任意）
 
-```powershell
-git clone https://github.com/karanabe/windows-ad-lab.git
-Set-Location .\windows-ad-lab
-Set-ExecutionPolicy -Scope Process Bypass
-
-.\scripts\host\New-LabVm.ps1 `
-    -IsoPath '<Windows-Server-2025評価版ISOのパス>' `
-    -ExternalSwitchName '<Windows-Updateに使う既存スイッチ>'
-```
-
-VMコンソールでWindows Serverをインストールし、ローカルAdministratorのパスワードを設定・保管します。認証または評価版の状態確認とWindows Updateを済ませ、必要な再起動後にAdministratorで一度サインインします。その後、次を実行します。
-
-```powershell
-.\scripts\host\Set-VMNetwork.ps1
-.\scripts\host\New-LabBaseCheckpoint.ps1
-.\scripts\host\Invoke-ValidatedLabSetup.ps1
-```
-
-最後のコマンドでは、**インストール時に設定したローカルAdministratorのパスワード**、DSRMのパスワード、新規ラボユーザー用のパスワードをそれぞれ入力します。forest昇格後の `LAB\Administrator` はローカルAdministratorと同じパスワードです。構築を検証し、`02-Baseline` から `06-ADCS-HTTP-CDP` までのcheckpointを作成します。出荷構成のタイムゾーンにはホストの `(Get-TimeZone).Id` を使います。無人実行が必要な場合だけ、Git対象外の `config/LabSecrets.psd1` を使用します。
-
-## 更新とシナリオ実行
-
-```powershell
-git pull --ff-only
-.\scenarios\Restore-LabBaseline.ps1 -WhatIf
-.\scenarios\Invoke-Scenario.ps1 -ScenarioName 'esc1' -AcknowledgeIsolatedLabRisk
-```
-
-`git pull` はホスト上のcloneを更新します。シナリオrunnerは実行時に対象シナリオをゲストへコピーします。bootstrapのゲスト用スクリプトは構築を再実行した時にコピーされます。取得だけで既存forestの設定は変わりません。旧ドメインで構築したラボは、forest作成前の `01-Updated` から再構築します。
-
-詳しくは[構築・復旧手順](docs/setup.ja.md)、[シナリオ一覧](scenarios/README.ja.md)、任意の[Debianクライアント接続](docs/debian-client-network.ja.md)と[LDAP接続](docs/ldap.ja.md)を参照してください。開発者向け手順は[CONTRIBUTING.ja.md](CONTRIBUTING.ja.md)にあります。
-
-インストール後の `DC01` はPrivate Switchから外さないでください。checkpointはバックアップではありません。DCとCAの同居、新規ラボユーザー間で共通の初期パスワード、シナリオの弱い権限は隔離ラボ専用です。
+- [リポジトリの更新とラボの復旧](https://ad-lab.foundation2.dev/ja/verification/recovery/)
+- [シナリオの導入・検証・復元](https://ad-lab.foundation2.dev/ja/scenarios/usage/) · [シナリオ一覧](scenarios/README.ja.md)
+- [新規シナリオの追加](https://ad-lab.foundation2.dev/ja/scenarios/adding/) · [開発者向け手順](CONTRIBUTING.ja.md)
 
 ## License
 
