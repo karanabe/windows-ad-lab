@@ -28,18 +28,18 @@ iface eth2 inet static
 
 Run `sudo ifup eth2` the first time. For an existing interface, run `sudo ifdown eth2` and then `sudo ifup eth2`. The following steps configure Debian to send DNS queries to its loopback address.
 
-## Route DNS queries by domain with Sederial
+## Route DNS queries by domain with Sidereal
 
-Run [Sederial](https://github.com/karanabe/sederial) on the Debian VM. Download the `.deb` for your architecture from [Releases](https://github.com/karanabe/sederial/releases/latest). Run these commands in the download directory, substituting the filename of your package for the amd64 example.
+Run [Sidereal](https://github.com/karanabe/sidereal) on the Debian VM. Download the `.deb` for your architecture from [Releases](https://github.com/karanabe/sidereal/releases/latest). Run these commands in the download directory, substituting the filename of your package for the amd64 example.
 
 ```bash title="Debian"
-sudo apt install ./sederial_0.3.1_amd64.deb dnsutils
-sudoedit /etc/sederial/sederial.toml
+sudo apt install ./sidereal_0.3.1_amd64.deb dnsutils
+sudoedit /etc/sidereal/sidereal.toml
 ```
 
-Keep `listen = "127.0.0.1"` and `[default]` in `/etc/sederial/sederial.toml`. Add this route once, updating the existing entry if the domain is already configured.
+Keep `listen = "127.0.0.1"` and `[default]` in `/etc/sidereal/sidereal.toml`. Add this route once, updating the existing entry if the domain is already configured.
 
-```toml title="/etc/sederial/sederial.toml"
+```toml title="/etc/sidereal/sidereal.toml"
 [[route]]
 domain = "ad.lab.exceeds.test"
 servers = ["10.10.6.10"]
@@ -49,20 +49,20 @@ Queries for the domain and its subdomains go to DC01. Other names use the upstre
 
 ### Test forwarding before switching resolvers
 
-Check that no other DNS service uses `127.0.0.1:53`. Validate the configuration and enable the service on first use. If it is already running, use `sudo systemctl restart sederial` after validation to load the changes.
+Check that no other DNS service uses `127.0.0.1:53`. Validate the configuration and enable the service on first use. If it is already running, use `sudo systemctl restart sidereal` after validation to load the changes.
 
 ```bash title="Debian"
-sederial --check && sudo systemctl enable --now sederial
-systemctl is-active sederial
+sidereal --check && sudo systemctl enable --now sidereal
+systemctl is-active sidereal
 dig @127.0.0.1 _kerberos._udp.ad.lab.exceeds.test. SRV +short
 dig @127.0.0.1 debian.org. A +short
 ```
 
-Expect `active`, an SRV record pointing to DC01 and an IP address for the external query. If startup fails, check `sudo journalctl -u sederial -n 30 --no-pager`.
+Expect `active`, an SRV record pointing to DC01 and an IP address for the external query. If startup fails, check `sudo journalctl -u sidereal -n 30 --no-pager`.
 
 ### Set the Debian resolver
 
-Point `/etc/resolv.conf` at Sederial. If DHCP or another service manages this file, make the change in that service.
+Point `/etc/resolv.conf` at Sidereal. If DHCP or another service manages this file, make the change in that service.
 
 ```text title="/etc/resolv.conf"
 nameserver 127.0.0.1

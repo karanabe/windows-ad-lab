@@ -19,7 +19,7 @@ Follow the five steps in the [English guide](https://ad-lab.foundation2.dev/) to
 | [Checkpoint 06 directory layout](https://ad-lab.foundation2.dev/setup/baseline/) | [06 時点のユーザーとグループ](https://ad-lab.foundation2.dev/ja/setup/baseline/) |
 | [Check audit events](https://ad-lab.foundation2.dev/verification/events/) | [監査イベントの確認](https://ad-lab.foundation2.dev/ja/verification/events/) |
 | [Retry and recovery](https://ad-lab.foundation2.dev/verification/recovery/) | [再実行と復旧](https://ad-lab.foundation2.dev/ja/verification/recovery/) |
-| [Debian networking and Sederial](https://ad-lab.foundation2.dev/clients/debian-client-network/) | [Debian の接続と Sederial](https://ad-lab.foundation2.dev/ja/clients/debian-client-network/) |
+| [Debian networking and Sidereal](https://ad-lab.foundation2.dev/clients/debian-client-network/) | [Debian の接続と Sidereal](https://ad-lab.foundation2.dev/ja/clients/debian-client-network/) |
 | [Kerberos and LDAP](https://ad-lab.foundation2.dev/clients/ldap/) | [Kerberos と LDAP](https://ad-lab.foundation2.dev/ja/clients/ldap/) |
 | [Install, validate and restore](https://ad-lab.foundation2.dev/scenarios/usage/) | [シナリオの導入・検証・復元](https://ad-lab.foundation2.dev/ja/scenarios/usage/) |
 | [Add or update a scenario](https://ad-lab.foundation2.dev/scenarios/adding/) | [シナリオの新規追加と更新](https://ad-lab.foundation2.dev/ja/scenarios/adding/) |

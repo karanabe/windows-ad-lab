@@ -96,10 +96,10 @@ test('scenario documentation is limited to the two shared workflows', () => {
 	}
 });
 
-test('both Debian guides use the same Sederial route for the lab domain', () => {
+test('both Debian guides use the same Sidereal route for the lab domain', () => {
 	for (const locale of ['', 'ja/']) {
 		const source = readFileSync('src/content/docs/' + locale + 'clients/debian-client-network.md', 'utf8');
-		assert.match(source, /\/etc\/sederial\/sederial\.toml/);
+		assert.match(source, /\/etc\/sidereal\/sidereal\.toml/);
 		assert.ok(source.includes('[[route]]\ndomain = "ad.lab.exceeds.test"\nservers = ["10.10.6.10"]'));
 		assert.doesNotMatch(source, /dnsmasq|dns-nameservers 10\.10\.6\.10/i);
 	}
